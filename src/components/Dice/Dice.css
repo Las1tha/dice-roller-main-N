@@ -1,0 +1,83 @@
+.dice-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.dice {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  border: 3px solid #333;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.8);
+  user-select: none;
+}
+
+.dice:hover:not(.disabled) {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.dice:active:not(.disabled) {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.dice.rolling {
+  animation: rollAnimation 0.1s infinite;
+  transform: scale(1.1);
+}
+
+.dice.disabled {
+  background: linear-gradient(145deg, #e0e0e0, #d0d0d0);
+  border-color: #999;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.dice-face {
+  font-size: 48px;
+  color: #333;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.dice.rolling .dice-face {
+  animation: spinFace 0.1s infinite;
+}
+
+.dice-instruction {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+  text-align: center;
+  font-weight: 500;
+}
+
+@keyframes rollAnimation {
+  0% { transform: scale(1.1) rotate(0deg); }
+  25% { transform: scale(1.15) rotate(5deg); }
+  50% { transform: scale(1.1) rotate(0deg); }
+  75% { transform: scale(1.15) rotate(-5deg); }
+  100% { transform: scale(1.1) rotate(0deg); }
+}
+
+@keyframes spinFace {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Additional hover effects */
+.dice:not(.disabled):not(.rolling):hover .dice-face {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
